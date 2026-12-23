@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-data-analyst-agent"
+version = "0.1.0"
+description = "AI data-analyst agent: answers business questions in plain language by writing and running safe SQL with Claude tool use."
+requires-python = ">=3.10"
+dependencies = ["anthropic>=2.25", "matplotlib>=3.9", "pandas>=2.2", "python-dotenv>=1.0"]
+
+[tool.setuptools]
+packages = ["data_agent"]
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.50"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+data-agent = "data_agent.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
